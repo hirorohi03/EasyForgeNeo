@@ -21,7 +21,7 @@ if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
 popd
 pushd %~dp0..\..\sd-webui-forge-neo
 
-call %EASY_TOOLS%\Uv\Uv_SetPath.bat
+call %EASY_TOOLS%\Uv\Uv_Update.bat
 if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
 
 if not exist venv (
