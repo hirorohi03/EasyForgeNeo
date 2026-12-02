@@ -5,7 +5,7 @@ set CIVITAI_MODEL_DOWNLOAD=%EASY_TOOLS%\Civitai\Civitai_ModelDownload.bat
 pushd %~dp0..\..\..\Model\DiffusionModels
 
 @REM https://civitai.red/models/2426265/
-call %CIVITAI_MODEL_DOWNLOAD% Anima_Custom\ animaika_v51.safetensors 2426265 3467859
+call %CIVITAI_MODEL_DOWNLOAD% Anima_Custom\ animaika_v52.safetensors 2426265 3491574
 if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
 
 popd rem %~dp0..\..\..\Model\DiffusionModels
