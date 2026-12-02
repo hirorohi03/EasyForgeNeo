@@ -68,8 +68,8 @@ Zuntan氏（[@Zuntan03](https://github.com/Zuntan03)）が開発された [Stabl
 | **🔧 コンポーネント** | **🆕 バージョン** | **📝 説明** |
 | :--- | :--- | :--- |
 | [Git](https://git-scm.com/) | 2.56.1 | 必要に応じてインストール/更新 |
-| [Python/CPython](https://www.python.org/) | 3.13.15 | venv版（reForge 用は3.10.11） |
-| [Uv](https://github.com/astral-sh/uv/) | 0.12.5 | 必要に応じてインストール/更新 |
+| [Python/CPython](https://www.python.org/) | 3.13.15 | venv版（reForge 用は3.12.16） |
+| [Uv](https://github.com/astral-sh/uv/) | 0.13.10 | 必要に応じてインストール/更新 |
 | [Forge Neo](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo) および拡張機能 | 最新版 | ユーザーが任意に更新 |
 | [reForge](https://github.com/Panchovix/stable-diffusion-webui-reForge) および拡張機能 | 最新版 | ユーザーが任意に更新 |
 | Anima モデルおよびダウンロードバッチ | － | Animaの公式モデル、派生モデルのダウンローダー |
@@ -272,6 +272,18 @@ reForge本体のバージョン指定／解除も同様です。
 - `EasyForgeNeo\ReforgeVersionControl-Disable.bat`
 
 ## 📖 更新履歴
+
+### 2026/12/2
+
+- 修正
+    - システムにuv 0.12.5未満がインストールされている場合、Python 3.13.15のインストールに失敗する問題を修正しました。
+        - システムの `uv` が 0.13.10 未満の場合、`EasyTools\uv\env` ディレクトリ内に、キャッシュを含めた `uv 0.13.10` 環境が構築されます。
+- 更新
+    - reForgeのvenvを新規構築または再構築する際のPythonのバージョンを3.10.11から3.12.16に更新しました。
+- ダウンロードバッチの更新
+    - `Download\DiffusionModels\Anima_Official\anima-preview3-base.bat` を削除しました。
+    - `Download\DiffusionModels\Anima_Official\anima-turbo.bat` のバージョンを更新しました。
+    - `Download\DiffusionModels\Anima_Custom\AnimaIka.bat` のバージョンを更新しました。
 
 ### 2026/11/28
 

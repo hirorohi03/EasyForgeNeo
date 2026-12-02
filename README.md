@@ -68,8 +68,8 @@ Furthermore, it allows you to install [Stable Diffusion WebUI reForge](https://g
 | **🔧 Component** | **🆕 Version** | **📝 Description** |
 | :--- | :--- | :--- |
 | [Git](https://git-scm.com/) | 2.56.1 | Installed/updated as needed |
-| [Python/CPython](https://www.python.org/) | 3.13.15 | venv version (v3.10.11 used for reForge) |
-| [Uv](https://github.com/astral-sh/uv/) | 0.12.5 | Installed/updated as needed |
+| [Python/CPython](https://www.python.org/) | 3.13.15 | venv version (v3.12.16 used for reForge) |
+| [Uv](https://github.com/astral-sh/uv/) | 0.13.10 | Installed/updated as needed |
 | [Forge Neo](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo) & Extensions | Latest | Can be updated by the user |
 | [reForge](https://github.com/Panchovix/stable-diffusion-webui-reForge) & Extensions | Latest | Can be updated by the user |
 | Anima Models & Download Batch | N/A | Downloader for official and derivative Anima models |
@@ -272,6 +272,18 @@ The process is identical for pinning/unpinning the reForge core version:
 - `EasyForgeNeo\ReforgeVersionControl-Disable.bat`
 
 ## 📖 Changelog
+
+### 2026/12/2
+
+- Fix
+    - Fixed an issue where Python 3.13.15 would fail to install if a version of `uv` lower than 0.12.5 was installed on the system.
+        - If the system's `uv` version is lower than 0.13.10, an `uv 0.13.10` environment—including the cache—will be set up in the `EasyTools\uv\env` directory.
+- Update
+    - Updated the Python version from 3.10.11 to 3.12.16 when creating or rebuilding the venv of reForge.
+- Update of Download batch
+    - Deleted `Download\DiffusionModels\Anima_Official\anima-preview3-base.bat`
+    - Updated the version of `Download\DiffusionModels\Anima_Official\anima-turbo.bat`
+    - Updated the version of `Download\DiffusionModels\Anima_Custom\AnimaIka.bat`
 
 ### 2026/11/28
 
