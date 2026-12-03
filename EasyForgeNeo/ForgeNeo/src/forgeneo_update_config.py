@@ -136,7 +136,7 @@ class ForgeNeoConfig:
 
         self.backup_styles_csv()
 
-    def update_0_1_3(self, cfg):
+    def update_0_1_4(self, cfg):
         cfg["easy_forge_neo_config_version"] = "0.1.5"
 
         cfg["tac_maxResults"] = "10" # Tag Autocomplete Maximum results
