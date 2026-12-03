@@ -5,7 +5,7 @@ set HUGGING_FACE=%EASY_TOOLS%\Download\HuggingFace.bat
 pushd %~dp0..\..\..\Model\DiffusionModels
 
 @REM https://huggingface.co/circlestone-labs/Anima
-call %HUGGING_FACE% Anima_Official\ anima-turbo-v1.2.safetensors circlestone-labs/Anima split_files/diffusion_models/anima-turbo-v1.2.safetensors?
+call %HUGGING_FACE% Anima_Official\ anima-turbo-v1.2b.safetensors circlestone-labs/Anima split_files/diffusion_models/anima-turbo-v1.2b.safetensors?
 if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
 
 popd rem %~dp0..\..\..\Model\DiffusionModels
