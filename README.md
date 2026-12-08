@@ -273,6 +273,11 @@ The process is identical for pinning/unpinning the reForge core version:
 
 ## 📖 Changelog
 
+### 2026/12/9
+
+- Fix
+    - If sd-forge-negpip, which was disabled in 2026/11/2 update, remains in the `sd-webui-forge-neo\extensions` folder, it will now be moved to the `sd-webui-forge-neo\extensions-backup` folder. If you no longer need it, please delete using File Explorer.
+
 ### 2026/12/2
 
 - Fix
@@ -319,7 +324,7 @@ The process is identical for pinning/unpinning the reForge core version:
 
 - Changes
     - I changed the [sd-forge-negpip](https://github.com/Haoming02/sd-forge-negpip) extension to [sd-webui-negpip](https://github.com/hako-mikan/sd-webui-negpip).
-        - If it is already installed, sd-forge-negpip will simply be disabled; it will not be removed. If you no longer need it, please delete the `sd-webui-forge-neo\extensions\sd-forge-negpip` folder using File Explorer.
+        - ~If it is already installed, sd-forge-negpip will simply be disabled; it will not be removed. If you no longer need it, please delete the `sd-webui-forge-neo\extensions\sd-forge-negpip` folder using File Explorer.~
     - I set `danbooru_20250919.csv` and `danbooru_translations_jp.csv` from [Danbooru Tag Complete CSV](https://civitai.red/models/2018479?modelVersionId=2284461) as the default.
         - `tac_tagfile` will be added to the `Quicksettings List` in `Settings`.
         - For details, see [“Know-how for tagcomplete (Danbooru tag completion and display in Japanese)”](https://note.com/hirorohi03/n/n4dc0dcc454c3?hl=en).

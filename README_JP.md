@@ -273,6 +273,11 @@ reForge本体のバージョン指定／解除も同様です。
 
 ## 📖 更新履歴
 
+### 2026/12/9
+
+- 修正
+    - 2026/11/2の更新で無効化したsd-forge-negpipが`sd-webui-forge-neo\extensions`フォルダに残っている場合、`sd-webui-forge-neo\extensions-backup`フォルダに移動するようにしました。不要な場合はエクスプローラーで削除してください。
+
 ### 2026/12/2
 
 - 修正
@@ -319,7 +324,7 @@ reForge本体のバージョン指定／解除も同様です。
 
 - 変更
     - 拡張機能の [sd-forge-negpip](https://github.com/Haoming02/sd-forge-negpip)  を [sd-webui-negpip](https://github.com/hako-mikan/sd-webui-negpip) に変更しました。
-        - 既にインストール済みの場合、sd-forge-negpip は無効化されるだけで削除されません。不要な場合はエクスプローラーで `sd-webui-forge-neo\extensions\sd-forge-negpip` フォルダを削除してください。
+        - ~既にインストール済みの場合、sd-forge-negpip は無効化されるだけで削除されません。不要な場合はエクスプローラーで `sd-webui-forge-neo\extensions\sd-forge-negpip` フォルダを削除してください。~
     - [Danbooru tag complete csv](https://civitai.red/models/2018479?modelVersionId=2284461) の `danbooru_20250919.csv` と `danbooru_translations_jp.csv` を初期セットするようにしました。
         - `Settings` の `Quicksettings List` に `tac_tagfile` を追加しました。
         - 詳細は[「tagcompleteのノウハウ（日本語でのDanbooruタグ補完と表示」）](https://note.com/hirorohi03/n/n4dc0dcc454c3)をご覧ください。
