@@ -62,6 +62,7 @@ if not exist --sd-webui-ar-plusplus\aspect_ratios.txt (
 @REM https://github.com/Haoming02/sd-forge-negpip
 @REM call %GITHUB_CLONE_OR_PULL% Haoming02 sd-forge-negpip
 @REM if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
+call :MOVE_TO_BACKUP sd-forge-negpip
 
 @REM https://github.com/hako-mikan/sd-webui-negpip
 call %GITHUB_CLONE_OR_PULL% hako-mikan sd-webui-negpip

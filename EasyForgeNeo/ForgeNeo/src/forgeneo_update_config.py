@@ -15,6 +15,7 @@ class ForgeNeoConfig:
             "0.1.2": self.update_0_1_2,
             "0.1.3": self.update_0_1_3,
             "0.1.4": self.update_0_1_4,
+            "0.1.5": self.update_0_1_5,
         }
         self.styles_csv_path = os.path.join(os.path.dirname(cfg_path), "styles.csv")
 
@@ -95,7 +96,7 @@ class ForgeNeoConfig:
         cfg["ad_save_images_before"] = True # Save images before ADetailer
         cfg["dp_write_raw_template"] = True # Save template to metadata: Write prompt template into the PNG metadata
 
-        cfg["disabled_extensions"] = ["model-keyword"]
+#        cfg["disabled_extensions"] = ["model-keyword"]
 
     def update_0_1_0(self, cfg):
         cfg["easy_forge_neo_config_version"] = "0.1.1"
@@ -129,10 +130,10 @@ class ForgeNeoConfig:
     def update_0_1_3(self, cfg):
         cfg["easy_forge_neo_config_version"] = "0.1.4"
 
-        cfg["disabled_extensions"] = [
-            "model-keyword",
-            "sd-forge-negpip",
-        ]
+#        cfg["disabled_extensions"] = [
+#            "model-keyword",
+#            "sd-forge-negpip",
+#        ]
 
         self.backup_styles_csv()
 
@@ -140,6 +141,15 @@ class ForgeNeoConfig:
         cfg["easy_forge_neo_config_version"] = "0.1.5"
 
         cfg["tac_maxResults"] = "10" # Tag Autocomplete Maximum results
+
+        self.backup_styles_csv()
+
+    def update_0_1_5(self, cfg):
+        cfg["easy_forge_neo_config_version"] = "0.1.6"
+
+        cfg["disabled_extensions"] = [
+            "model-keyword",
+        ]
 
         self.backup_styles_csv()
 
