@@ -61,7 +61,7 @@ echo "動作に必要なモデルなどをダウンロードします。よろ�
 echo "Download Model etc. Are you sure? [y/n] (default: y)"
 set /p DOWNLOAD_MODEL_YES_OR_NO=
 
-if "!DOWNLOAD_MODEL_YES_OR_NO!" == "n" (
+if /i "!DOWNLOAD_MODEL_YES_OR_NO!" == "n" (
     pause & exit /b 1
 )
 
@@ -130,7 +130,7 @@ if exist %~dp0stable-diffusion-webui-reForge\ (
         echo "If you wish to coexist, please type YES in all capital letters."
         set /p EASY_REFORGE_OW=
 
-        if /i not "!EASY_REFORGE_OW!" == "YES" (
+        if not "!EASY_REFORGE_OW!" == "YES" (
             pause & exit /b 1
         )
 
@@ -166,7 +166,7 @@ call %PROJECT_MODEL_DOWNLOAD_BAT2%
 call %PROJECT_SETUP_BAT%
 if %ERRORLEVEL% neq 0 ( exit /b 1 )
 
-if /i "%EASY_REFORGE_OW%" == "YES" (
+if "%EASY_REFORGE_OW%" == "YES" (
     call %~dp0EasyForgeNeo\Reforge\ReforgeLink.bat
     if %ERRORLEVEL% neq 0 ( exit /b 1 )
 )
