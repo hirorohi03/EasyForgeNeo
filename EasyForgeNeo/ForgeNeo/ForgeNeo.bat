@@ -31,6 +31,10 @@ if not exist venv (
 call venv\Scripts\activate.bat
 if %ERRORLEVEL% neq 0 ( popd & exit /b 1 )
 
+echo uv pip install -qq https://github.com/abetlen/llama-cpp-python/releases/download/v0.3.37-cu132/llama_cpp_python-0.3.37-py3-none-win_amd64.whl
+uv pip install -qq https://github.com/abetlen/llama-cpp-python/releases/download/v0.3.37-cu132/llama_cpp_python-0.3.37-py3-none-win_amd64.whl
+if %ERRORLEVEL% neq 0 ( pause & popd & exit /b 1 )
+
 call %IS_AMPERE%
 if %ERRORLEVEL% equ 0 (
     set "LAUNCH_ARGS=--uv --exit --sage --flash %*"
