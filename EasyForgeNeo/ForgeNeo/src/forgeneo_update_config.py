@@ -66,7 +66,7 @@ class ForgeNeoConfig:
     def update_0_0_0(self, cfg):
         cfg["easy_forge_neo_config_version"] = "0.1.0"
 
-        cfg["VERSION_UID"] = "PY313"
+        cfg["VERSION_UID"] = "PRESET+TORCH215"
         cfg["forge_preset"] = "anima"
         cfg["forge_checkpoint_anima"] = "unet\\Anima_Official\\anima-base-v1.0.safetensors"
         cfg["sd_model_checkpoint"] = "unet\\Anima_Official\\anima-base-v1.0.safetensors"
