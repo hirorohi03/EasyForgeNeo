@@ -277,6 +277,9 @@ reForge本体のバージョン指定／解除も同様です。
 
 - 修正
     - Forge Neo本体で更新に対するアラートメッセージが出力されるようになった場合に `config.json` と `ui-config.json` を削除しても起動しない問題について恒久対策しました。
+- ダウンロードバッチの更新
+    - `Download\Lora\Anima_SnapRef\Anima_SnapRef.bat` のバージョンを更新しました。
+    - `Download\Lora\Anima_SnapRef\Anima_SnapRef_fp8.bat` のバージョンを更新しました。
 
 ### 2026/12/13
 

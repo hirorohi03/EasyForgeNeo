@@ -276,6 +276,9 @@ The process is identical for pinning/unpinning the reForge core version:
 
 - Fix
     - I have implemented a permanent fix for the issue where Forge Neo would fail to start even after deleting `config.json` and `ui-config.json` when the main Forge Neo process began displaying alert messages regarding updates.
+-  Update of Download batch
+    - Updated the version of `Download\Lora\Anima_SnapRef\Anima_SnapRef.bat`
+    - Updated the version of `Download\Lora\Anima_SnapRef\Anima_SnapRef_fp8.bat`
 
 ### 2026/12/13
 
