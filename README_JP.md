@@ -30,7 +30,7 @@ Zuntan氏（[@Zuntan03](https://github.com/Zuntan03)）が開発された [Stabl
 
 ---
 
-## 📋 Table of Contents
+## 📋 目次
 
 - [主な特徴](#-主な特徴)
 - [コンポーネント](#-コンポーネント)
@@ -239,39 +239,64 @@ reForgeは以下で起動します（初回はセットアップが動作しま�
 ## 🔁 更新方法
 
 `Update.bat` ですべてのコンポーネントを更新します。
-- EasyTools、EasyForgeNeo を更新します。
+- [EasyTools](https://github.com/Zuntan03/EasyTools)、EasyForgeNeo を更新します。
 - Forge Neo本体および拡張機能を更新します。
 - （reForgeがセットアップ済みの場合）reForge本体および拡張機能を更新します。
 
 ### Forge Neo本体、reForge本体のバージョン指定方法
 
+<details>
+<summary><b>クリックすると開きます</b></summary>
+<div style="padding: 15px; border-radius: 8px; margin-top: 10px;">
+
 2つのバッチでForge Neo本体のバージョンを指定／解除することができます。
 
 Forge Neo本体のGit **コミットハッシュ値** で指定します。
 
-- `EasyForgeNeo\EasyForgeNeoVersionControl-Enable.bat`<BR>
-Forge Neo本体のコミットハッシュ値を入力して指定（入力内容の`EasyForgeNeo\ForgeNeo_Version.txt`が生成される）
+- `EasyForgeNeo\EasyForgeNeoVersionControl-Enable.bat`
+    - Forge Neo本体のコミットハッシュ値を入力して指定（入力内容の`EasyForgeNeo\ForgeNeo_Version.txt`が生成される）
 
-- `EasyReforge\EasyForgeNeoVersionControl-Disable.bat`<BR>
-Forge Neo本体本体のバージョン指定を解除（`EasyForgeNeo\ForgeNeo_Version.txt`が削除される）
+- `EasyReforge\EasyForgeNeoVersionControl-Disable.bat`
+    - Forge Neo本体のバージョン指定を解除（`EasyForgeNeo\ForgeNeo_Version.txt`が削除される）
 
 バージョンを変更する場合は `Update.bat` を実行してください。<BR>
 Forge Neo本体の**コミットハッシュ値**は、下図を参考にして[Forge Neo本体のコミットログ](https://github.com/Haoming02/sd-webui-forge-classic/commits/neo/)からコピー＆ペーストしてください。<P>
 
-<details>
-<summary><b>参考画像（クリックすると開きます）</b></summary>
-<div style="padding: 15px; border-radius: 8px; margin-top: 10px;">
-
 ![CommitHash](https://github.com/hirorohi03/EasyReforge/blob/main/Sample/Images_README/commit_hash.png)
-
-</div>
-</details>
 
 reForge本体のバージョン指定／解除も同様です。
 - `EasyForgeNeo\ReforgeVersionControl-Enable.bat`
 - `EasyForgeNeo\ReforgeVersionControl-Disable.bat`
 
+</div>
+</details>
+
 ## 📖 更新履歴
+
+### 2026/12/14
+
+- 修正
+    - Forge Neo本体で更新に対するアラートメッセージが出力されるようになった場合に `config.json` と `ui-config.json` を削除しても起動しない問題について恒久対策しました。
+
+### 2026/12/13
+
+- 修正
+    - Forge Neo本体で以下のアラートメッセージが出力されるようになった場合に `config.json` と `ui-config.json` を削除しても起動しない問題について暫定対策しました。（`config.json` の `"VERSION_UID"` に固定で `"PRESET+TORCH215"` を設定）
+```log
+================================================================================
+  ! ALERT !
+  You are updating from an older version...
+  The recent WebUI update includes breaking changes (e.g. a new Preset system)
+  Please perform a clean reinstall!
+  Remember to back up the models and outputs!
+  (alternatively, delete both the config.json and ui-config.json files)
+================================================================================
+```
+
+### 2026/12/10
+
+- 更新
+    - venv構築時に[TIPO-extension](https://github.com/KohakuBlueleaf/z-tipo-extension)用のllama-cpp-pythonをインストールするようにしました。
 
 ### 2026/12/9
 
@@ -538,11 +563,10 @@ reForge本体のバージョン指定／解除も同様です。
 
 ## 🤝 開発・クレジット
 
-- **メインWebUI**: [Stable Diffusion WebUI Forge Neo](https://github.com/lllyasviel/stable-diffusion-webui-forge) (および拡張機能プロジェクト)
-- **サブWebUI**: [Stable Diffusion WebUI reForge](https://github.com/Panchovix/stable-diffusion-webui-reForge) (および拡張機能プロジェクト)
+- **メインWebUI**: [Stable Diffusion WebUI Forge Neo](https://github.com/lllyasviel/stable-diffusion-webui-forge)（および拡張機能プロジェクト）
+- **サブWebUI**: [Stable Diffusion WebUI reForge](https://github.com/Panchovix/stable-diffusion-webui-reForge)（および拡張機能プロジェクト）
 - **メインモデル**: [Anima by circlestone-labs](https://huggingface.co/circlestone-labs/Anima)
-- **謝辞・コード引用**:
-    - 本プロジェクトは、**Zuntan氏**（[@Zuntan03](https://github.com/Zuntan03)）の開発された [EasyReforge](https://github.com/Zuntan03/EasyReforge) および [EasyTools](https://github.com/Zuntan03/EasyTools) のコードを数多く利用・参考にさせていただいております。素晴らしい成果物を公開されている氏に深く感謝申し上げます。
+- **謝辞・コード引用**: 本プロジェクトは、**Zuntan氏**（[@Zuntan03](https://github.com/Zuntan03)）の開発された [EasyReforge](https://github.com/Zuntan03/EasyReforge) および [EasyTools](https://github.com/Zuntan03/EasyTools) のコードを数多く利用・参考にさせていただいております。素晴らしい成果物を公開されている氏に深く感謝申し上げます。
 
 - **開発元**: [hirorohi03](https://github.com/hirorohi03)
 

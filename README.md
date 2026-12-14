@@ -239,39 +239,63 @@ I am also adding related articles to [note's Magazine](https://note.com/hirorohi
 ## 🔁 How to Update
 
 Run `Update.bat` to update all components.
-- Updates EasyTools and EasyForgeNeo.
+- Updates [EasyTools](https://github.com/Zuntan03/EasyTools) and EasyForgeNeo.
 - Updates the Forge Neo core and its extensions.
 - Updates the reForge core and its extensions (if reForge is already set up).
 
 ### Specifying Versions for Forge Neo Core and reForge Core
 
+<details>
+<summary><b>Click to expand</b></summary>
+
 You can pin or unpin specific versions of the Forge Neo core using two batch files.
 
 Specify the version using the Git **commit hash** value of the Forge Neo core.
 
-- `EasyForgeNeo\EasyForgeNeoVersionControl-Enable.bat`<BR>
-Enter the commit hash of the Forge Neo core to pin it (this generates `EasyForgeNeo\ForgeNeo_Version.txt` containing your input).
+- `EasyForgeNeo\EasyForgeNeoVersionControl-Enable.bat`
+    - Enter the commit hash of the Forge Neo core to pin it (this generates `EasyForgeNeo\ForgeNeo_Version.txt` containing your input).
 
-- `EasyReforge\EasyForgeNeoVersionControl-Disable.bat`<BR>
-Unpins the version specification for the Forge Neo core (deletes `EasyForgeNeo\ForgeNeo_Version.txt`).
+- `EasyReforge\EasyForgeNeoVersionControl-Disable.bat`
+    - Unpins the version specification for the Forge Neo core (deletes `EasyForgeNeo\ForgeNeo_Version.txt`).
 
 To apply the version changes, run `Update.bat`. <BR>
 Please copy and paste the **commit hash** from the [Official Forge Neo Commit Logs](https://github.com/Haoming02/sd-webui-forge-classic/commits/neo/) as shown in the image below.<P>
 
-<details>
-<summary><b>Sample image (Click to expand)</b></summary>
-<div style="padding: 15px; border-radius: 8px; margin-top: 10px;">
-
 ![CommitHash](https://github.com/hirorohi03/EasyReforge/blob/main/Sample/Images_README/commit_hash.png)
-
-</div>
-</details>
 
 The process is identical for pinning/unpinning the reForge core version:
 - `EasyForgeNeo\ReforgeVersionControl-Enable.bat`
 - `EasyForgeNeo\ReforgeVersionControl-Disable.bat`
 
+</div>
+</details>
+
 ## 📖 Changelog
+
+### 2026/12/14
+
+- Fix
+    - I have implemented a permanent fix for the issue where Forge Neo would fail to start even after deleting `config.json` and `ui-config.json` when the main Forge Neo process began displaying alert messages regarding updates.
+
+### 2026/12/13
+
+- Fix
+    - I have implemented a temporary fix for an issue where the system would fail to start even after deleting `config.json` and `ui-config.json` when the following alert message is displayed by Forge Neo itself. (Set `“PRESET+TORCH215”` as a fixed value for `“VERSION_UID”` in `config.json`)
+```log
+================================================================================
+  ! ALERT !
+  You are updating from an older version...
+  The recent WebUI update includes breaking changes (e.g. a new Preset system)
+  Please perform a clean reinstall!
+  Remember to back up the models and outputs!
+  (alternatively, delete both the config.json and ui-config.json files)
+================================================================================
+```
+
+### 2026/12/10
+
+- Update
+    - When building the venv, llama-cpp-python will be installed for [TIPO-extension](https://github.com/KohakuBlueleaf/z-tipo-extension).
 
 ### 2026/12/9
 
@@ -541,8 +565,7 @@ If you have any questions, encounter any bugs, or have any requests regarding th
 - **Main WebUI**: [Stable Diffusion WebUI Forge Neo](https://github.com/lllyasviel/stable-diffusion-webui-forge) (and respective extension projects)
 - **Sub WebUI**: [Stable Diffusion WebUI reForge](https://github.com/Panchovix/stable-diffusion-webui-reForge) (and respective extension projects)
 - **Main Model**: [Anima by circlestone-labs](https://huggingface.co/circlestone-labs/Anima)
-- **Acknowledgements & Code References**:
-    - This project utilizes and references a substantial amount of code from [EasyReforge](https://github.com/Zuntan03/EasyReforge) and [EasyTools](https://github.com/Zuntan03/EasyTools) developed by **Mr. Zuntan** ([@Zuntan03](https://github.com/Zuntan03)). I would like to express my deepest gratitude to him for sharing his wonderful work with the community.
+- **Acknowledgements & Code References**: This project utilizes and references a substantial amount of code from [EasyReforge](https://github.com/Zuntan03/EasyReforge) and [EasyTools](https://github.com/Zuntan03/EasyTools) developed by **Mr. Zuntan** ([@Zuntan03](https://github.com/Zuntan03)). I would like to express my deepest gratitude to him for sharing his wonderful work with the community.
 - **Developer**: [hirorohi03](https://github.com/hirorohi03)
 
 ## ⚖️ Disclaimer & License
