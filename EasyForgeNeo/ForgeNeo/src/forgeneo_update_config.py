@@ -20,9 +20,14 @@ class ForgeNeoConfig:
         self.styles_csv_path = os.path.join(os.path.dirname(cfg_path), "styles.csv")
 
         if not os.path.exists(cfg_path):
+            version_uid = self.read_version_uid("modules/launch_utils.py")
+            if not version_uid:
+                version_uid = "PRESET+TORCH215"
+
             with open(cfg_path, "w", encoding="utf-8") as f:  # Non-BOM
                 json.dump(
                     {  # Workaround for using InfiniteImageBrowsing before "Apply settings" in the WebUI
+                        "VERSION_UID": version_uid,
                         "outdir_samples": "",
                         "outdir_txt2img_samples": "output\\txt2img-images",
                         "outdir_img2img_samples": "output\\img2img-images",
@@ -55,6 +60,23 @@ class ForgeNeoConfig:
             timestamp = datetime.now().strftime("%Y%m%d_%H%M_%S%f")
             os.rename(self.styles_csv_path, f"{styles_path}_{timestamp}{ext}")
 
+    def read_version_uid(self, file_path):
+        with open(file_path, "r", encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+
+                if line.startswith("VERSION_UID:") and "=" in line:
+                    value = line.split("=", 1)[1].strip()
+
+                    if (
+                        len(value) >= 2
+                        and value[0] == value[-1]
+                        and value[0] in ("'", '"')
+                    ):
+                        return value[1:-1]
+
+        return ""
+
     def update(self, cfg):
         version = cfg["easy_forge_neo_config_version"]
         if version not in self.updaters:
@@ -66,7 +88,7 @@ class ForgeNeoConfig:
     def update_0_0_0(self, cfg):
         cfg["easy_forge_neo_config_version"] = "0.1.0"
 
-        cfg["VERSION_UID"] = "PRESET+TORCH215"
+#        cfg["VERSION_UID"] = "PRESET+TORCH215"
         cfg["forge_preset"] = "anima"
         cfg["forge_checkpoint_anima"] = "unet\\Anima_Official\\anima-base-v1.0.safetensors"
         cfg["sd_model_checkpoint"] = "unet\\Anima_Official\\anima-base-v1.0.safetensors"
