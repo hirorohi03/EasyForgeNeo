@@ -16,6 +16,7 @@ class ForgeNeoConfig:
             "0.1.3": self.update_0_1_3,
             "0.1.4": self.update_0_1_4,
             "0.1.5": self.update_0_1_5,
+            "0.1.6": self.update_0_1_6,
         }
         self.styles_csv_path = os.path.join(os.path.dirname(cfg_path), "styles.csv")
 
@@ -162,7 +163,7 @@ class ForgeNeoConfig:
     def update_0_1_4(self, cfg):
         cfg["easy_forge_neo_config_version"] = "0.1.5"
 
-        cfg["tac_maxResults"] = "10" # Tag Autocomplete Maximum results
+#        cfg["tac_maxResults"] = "10" # Tag Autocomplete Maximum results
 
         self.backup_styles_csv()
 
@@ -172,6 +173,13 @@ class ForgeNeoConfig:
         cfg["disabled_extensions"] = [
             "model-keyword",
         ]
+
+        self.backup_styles_csv()
+
+    def update_0_1_6(self, cfg):
+        cfg["easy_forge_neo_config_version"] = "0.1.7"
+
+        cfg["tac_maxResults"] = 10 # Tag Autocomplete Maximum results
 
         self.backup_styles_csv()
 
